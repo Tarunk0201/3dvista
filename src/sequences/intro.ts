@@ -84,7 +84,8 @@ export class Intro {
       sound.play('light');
       void car.setLights(true);
     });
-    void wait(4000, G).then(() => !this.stop && sound.play('starter'));
+    // engine start (V8-Engine.mp3 ignition → idle); shut off when the showroom appears
+    void wait(4000, G).then(() => !this.stop && sound.engineStart());
     void wait(5000, G).then(() => {
       if (!this.stop) void ui.flash();
     });

@@ -1,6 +1,16 @@
-// PLACEHOLDER sound effects, synthesised with WebAudio so the project ships with
-// no audio files. To use real recordings, drop MP3s in public/audio/ and map
-// them in FILES below. A file, when present, takes priority over the synth.
+// Sound effects are synthesised with WebAudio, so the project works with no audio
+// files. To use real recordings, drop MP3s into public/audio/ with these names:
+//
+//   music.mp3    background music (loops after "Enter", optional)
+//   sting.mp3    intro opening        starter.mp3  engine start (intro)
+//   woosh.mp3    camera moves         click.mp3    paint swatch / specs tab
+//   menu.mp3     menus, clean view    door.mp3     doors, bonnet, engine, trunk
+//   roof.mp3     targa roof           light.mp3    lights, night mode
+//   reset.mp3    reset                wheel.mp3    wheel swatch
+//   leather.mp3  interior swatch
+//   V8-Engine.mp3  engine start / idle / off (segments set in ENGINE below)
+//
+// Any file that exists replaces its synthesised sound; missing ones fall back.
 
 export type Sfx =
   | 'woosh'
@@ -15,8 +25,18 @@ export type Sfx =
   | 'sting'
   | 'starter';
 
-const FILES: Partial<Record<Sfx, string>> = {
-  // woosh: 'audio/woosh.mp3',
+const SFX: Sfx[] = ['woosh', 'click', 'menu', 'door', 'roof', 'light', 'reset', 'wheel', 'leather', 'sting', 'starter'];
+const url = (name: string) => `${import.meta.env.BASE_URL}audio/${name}.mp3`;
+const MUSIC_VOLUME = 0.15; // background music level (0–1)
+
+// Engine recording: public/audio/V8-Engine.mp3 (50 s). Times in seconds.
+const ENGINE_FILE = 'V8-Engine';
+const ENGINE = {
+  ignition: 6, // starter + catch
+  idleStart: 10, // idle loop runs idleStart → idleEnd, repeating while the engine is on
+  idleEnd: 42,
+  off: 43, // shut-down, plays to the end of the file
+  volume: 0.9,
 };
 
 class Sound {
@@ -25,6 +45,73 @@ class Sound {
   private buffers = new Map<Sfx, AudioBuffer>();
   private live = new Set<AudioScheduledSourceNode>();
   private muted = false;
+  private music: AudioBuffer | null = null;
+  private musicPlaying = false;
+  private musicGain: GainNode | null = null;
+  private musicOff = false;
+
+  /** Background music only (sound effects keep playing). */
+  setMusicOff(off: boolean): void {
+    this.musicOff = off;
+    const g = this.musicGain;
+    if (!g || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.linearRampToValueAtTime(off ? 0 : MUSIC_VOLUME, t + 0.4);
+  }
+  private engineBuf: AudioBuffer | null = null;
+  private engineRun: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
+
+  get engineRunning(): boolean {
+    return this.engineRun !== null;
+  }
+
+  /** Ignition, then idle on a loop until engineStop(). Falls back to the synth starter. */
+  engineStart(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master || this.engineRun) return;
+    if (!this.engineBuf) return this.play('starter');
+    const src = ctx.createBufferSource();
+    src.buffer = this.engineBuf;
+    src.loop = true;
+    src.loopStart = ENGINE.idleStart;
+    src.loopEnd = ENGINE.idleEnd;
+    const gain = ctx.createGain();
+    gain.gain.value = ENGINE.volume;
+    src.connect(gain).connect(this.master);
+    // plays ignition (6 → 10 s) straight into the idle, which then repeats 10 → 42 s
+    src.start(ctx.currentTime, ENGINE.ignition);
+    this.engineRun = { src, gain };
+  }
+
+  /** Cross-fade the idle into the shut-down sound. */
+  engineStop(): void {
+    const ctx = this.ctx;
+    const run = this.engineRun;
+    if (!ctx || !this.master || !run || !this.engineBuf) return;
+    this.engineRun = null;
+    const t = ctx.currentTime;
+    run.gain.gain.setTargetAtTime(0, t, 0.08);
+    run.src.stop(t + 0.6);
+    const off = ctx.createBufferSource();
+    off.buffer = this.engineBuf;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(ENGINE.volume, t + 0.06);
+    off.connect(g).connect(this.master);
+    off.start(t, ENGINE.off);
+  }
+
+  /** Silence the engine without the shut-down sound (used by Skip intro). */
+  engineKill(): void {
+    const ctx = this.ctx;
+    const run = this.engineRun;
+    if (!ctx || !run) return;
+    this.engineRun = null;
+    run.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+    run.src.stop(ctx.currentTime + 0.5);
+  }
 
   /** Must be called from a user gesture (the gate click). */
   unlock(): void {
@@ -32,15 +119,30 @@ class Sound {
       this.ctx = new AudioContext();
       this.master = this.ctx.createGain();
       this.master.connect(this.ctx.destination);
-      this.master.gain.value = this.muted ? 0 : 1;
+      this.master.gain.value = this.muted ? 0 : this.volume * this.volume;
       void this.loadFiles();
     }
     void this.ctx.resume();
   }
 
+  /** Master volume 0..1 — scales everything (music, engine, effects). */
+  private volume = 1;
+
+  setVolume(v: number): void {
+    this.volume = Math.min(1, Math.max(0, v));
+    this.applyMaster();
+  }
+
   setMuted(m: boolean): void {
     this.muted = m;
-    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.02);
+    this.applyMaster();
+  }
+
+  private applyMaster() {
+    if (!this.master || !this.ctx) return;
+    // squared curve: the slider feels even to the ear
+    const v = this.muted ? 0 : this.volume * this.volume;
+    this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
   }
 
   /** Stop everything currently playing (used by "Skip intro"). */
@@ -301,17 +403,45 @@ class Sound {
     el.connect(eg).connect(this.master!);
   }
 
-  private async loadFiles() {
-    const ctx = this.ctx!;
-    for (const [name, url] of Object.entries(FILES) as [Sfx, string][]) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) continue;
-        this.buffers.set(name, await ctx.decodeAudioData(await res.arrayBuffer()));
-      } catch {
-        /* keep synth fallback */
-      }
+  private async loadFile(name: string): Promise<AudioBuffer | null> {
+    try {
+      const res = await fetch(url(name));
+      // a missing file comes back as 404 (or the dev server's HTML fallback)
+      if (!res.ok || (res.headers.get('content-type') ?? '').includes('text/html')) return null;
+      return await this.ctx!.decodeAudioData(await res.arrayBuffer());
+    } catch {
+      return null;
     }
+  }
+
+  private async loadFiles() {
+    void this.loadFile(ENGINE_FILE).then((b) => (this.engineBuf = b));
+    void this.loadFile('music').then((b) => {
+      this.music = b;
+      if (b) this.startMusic();
+    });
+    await Promise.all(
+      SFX.map(async (name) => {
+        const b = await this.loadFile(name);
+        if (b) this.buffers.set(name, b);
+      }),
+    );
+  }
+
+  /** Background music: loops forever with a 2 s fade-in; follows Mute. */
+  private startMusic() {
+    const ctx = this.ctx;
+    if (!ctx || !this.master || !this.music || this.musicPlaying) return;
+    this.musicPlaying = true;
+    const src = ctx.createBufferSource();
+    src.buffer = this.music;
+    src.loop = true;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    if (!this.musicOff) g.gain.linearRampToValueAtTime(MUSIC_VOLUME, ctx.currentTime + 2);
+    this.musicGain = g;
+    src.connect(g).connect(this.master);
+    src.start(); // not tracked in `live`, so "Skip intro" doesn't stop it
   }
 }
 

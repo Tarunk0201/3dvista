@@ -34,7 +34,9 @@ export type PresetId =
   | 'paint'
   | 'interiorColour'
   | 'doorsOpen'
-  | 'roofOpen';
+  | 'roofOpen'
+  | 'hoodOpen'
+  | 'engineBay';
 
 const MG_FLOOR = -0.59;
 export const MG_LENGTH = 3.89;
@@ -94,6 +96,10 @@ export function buildPresets(lm: Landmarks): Record<PresetId, Spot> {
     doorsOpen: mg(k, -0.03161, -0.37997, -0.27068, 217.48, -23.99, 4.05082),
     // the Jalpa has no window animation: this button drives the targa roof instead
     roofOpen: at(new THREE.Vector3(0, h * 0.6, -0.1), 212, -30, 4.7),
+    // front 3/4, high, looking into the front compartment
+    hoodOpen: at(new THREE.Vector3(0, h * 0.55, lm.frontAxleZ), 35, -30, 3.9),
+    // behind and above the cabin, looking down into the engine bay
+    engineBay: at(new THREE.Vector3(0, h * 0.7, lm.rearAxleZ + 0.45), 155, -42, 3.4),
   };
 }
 

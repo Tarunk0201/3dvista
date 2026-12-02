@@ -1,4 +1,4 @@
-import { CONTENT, SECTIONS, PANELS, SPECS, DESCRIPTION, PAINTS } from '../config/content';
+import { CONTENT, SECTIONS, PANELS, SPECS, DESCRIPTION, PAINTS, ENGINE } from '../config/content';
 import type { PanelId, SectionId, State } from '../core/store';
 import { ICONS } from './icons';
 import { tween, cancelGroup, Ease } from '../core/tween';
@@ -11,6 +11,11 @@ export interface Actions {
   closePanel(): void;
   choose(p: PanelId, i: number): void;
   toggle(what: Toggleable, moveCamera: boolean): void;
+  hideEngineInfo(): void;
+  toggleSoundMenu(): void;
+  closeSoundMenu(): void;
+  setSoundOff(kind: 'music' | 'sound', off: boolean): void;
+  setVolume(v: number): void;
   toggleNight(): void;
   toggleClean(): void;
   reset(): void;
@@ -25,23 +30,27 @@ const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = 
   root.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export type Toggleable = 'doors' | 'roof' | 'trunk' | 'lights';
-const TOGGLES: Toggleable[] = ['doors', 'roof', 'trunk', 'lights'];
+export type Toggleable = 'doors' | 'roof' | 'hood' | 'engine' | 'trunk' | 'lights';
+const TOGGLES: Toggleable[] = ['doors', 'roof', 'hood', 'engine', 'trunk', 'lights'];
 type CustomId = PanelId | Toggleable;
-const CUSTOM: { id: CustomId; icon: keyof typeof ICONS; label: string }[] = [
-  { id: 'paint', icon: 'paint', label: 'Paint colour' },
-  { id: 'interior', icon: 'seat', label: 'Interior colour' },
-  { id: 'wheels', icon: 'wheel', label: 'Wheels' },
-  { id: 'doors', icon: 'door', label: 'Open / close doors' },
-  { id: 'roof', icon: 'roof', label: 'Open / close targa roof' },
-  { id: 'trunk', icon: 'trunk', label: 'Open / close trunk' },
-  { id: 'lights', icon: 'lights', label: 'Lights on / off' },
+const CUSTOM: { id: CustomId; icon: keyof typeof ICONS; label: string; short: string }[] = [
+  { id: 'paint', icon: 'paint', label: 'Paint colour', short: 'Paint' },
+  { id: 'interior', icon: 'seat', label: 'Interior colour', short: 'Interior' },
+  { id: 'wheels', icon: 'wheel', label: 'Wheels', short: 'Wheels' },
+  { id: 'doors', icon: 'door', label: 'Open / close doors', short: 'Doors' },
+  { id: 'roof', icon: 'roof', label: 'Open / close targa roof', short: 'Roof' },
+  { id: 'hood', icon: 'bonnet', label: 'Open / close front bonnet', short: 'Bonnet' },
+  { id: 'engine', icon: 'engine', label: 'Open / close engine cover', short: 'Engine' },
+  { id: 'trunk', icon: 'trunk', label: 'Open / close trunk', short: 'Trunk' },
+  { id: 'lights', icon: 'lights', label: 'Lights on / off', short: 'Lights' },
 ];
+const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 const isToggle = (id: CustomId): id is Toggleable => (TOGGLES as string[]).includes(id);
 
 export class UI {
   private body = document.body;
   private renderedPanel: PanelId | null = null;
+  private specsPage = 0;
   private word = '';
   private wordSeq = 0;
   readonly fadeEl = $('#fade');
@@ -68,9 +77,18 @@ export class UI {
   }
 
   private buildLoaderAndGate() {
-    $('#loader').innerHTML = `<div class="bars"><i></i><i></i><i></i></div><div class="progress"><b></b></div>`;
+    $('#loader').innerHTML = `
+      <div class="ld-brand">${CONTENT.model}</div>
+      <div class="progress"><b></b></div>
+      <div class="ld-pct">0%</div>`;
     const gate = $('#gate');
-    gate.innerHTML = `<button class="gate-btn" type="button">${CONTENT.start}</button>`;
+    gate.innerHTML = `
+      <div class="gate-inner">
+        <div class="make">${CONTENT.make}</div>
+        <h1>${CONTENT.modelName}</h1>
+        <button class="gate-btn" type="button">${CONTENT.start}<span>${ICONS.arrowRight}</span></button>
+        <p class="hint">Sound on — drag to rotate, scroll to zoom</p>
+      </div>`;
     $('.gate-btn', gate).addEventListener('click', () => this.a.start());
   }
 
@@ -90,52 +108,78 @@ export class UI {
   private buildShowroom() {
     const ui = $('#ui');
     const nav = SECTIONS.map(
-      (s) => `<button class="nav-item" type="button" data-section="${s.id}">
-        <span class="radio"></span><span class="lbl d">${s.label}</span><span class="lbl m">${s.mobileLabel}</span></button>`,
+      (s, i) => `<button class="nav-item" type="button" data-section="${s.id}">
+        <span class="num">0${i + 1}</span><span class="lbl d">${cap(s.label)}</span><span class="lbl m">${s.mobileLabel}</span></button>`,
     ).join('');
     const custom = CUSTOM.map(
-      (c) => `<button class="cbtn" type="button" data-c="${c.id}" aria-label="${c.label}" title="${c.label}">${ICONS[c.icon]}</button>`,
+      (c) => `<button class="cbtn" type="button" data-c="${c.id}" aria-label="${c.label}">
+        <span class="cl">${c.short}</span><i class="ic">${ICONS[c.icon]}</i></button>`,
     ).join('');
-    const specCols = SPECS.map(
-      (col) =>
-        `<div class="spec-col">${col
-          .map((r) => `<div class="spec"><div class="k">${esc(r.label)}</div><div class="v">${esc(r.value)}</div></div>`)
-          .join('')}</div>`,
-    ).join('');
+    const specTiles = SPECS.flat()
+      .map((r) => `<div class="spec"><div class="k">${esc(r.label)}</div><div class="v">${esc(r.value)}</div></div>`)
+      .join('');
     const desc = DESCRIPTION.map((d) => `<h4>${esc(d.heading)}</h4><p>${esc(d.text)}</p>`).join('');
 
     ui.innerHTML = `
-      <div class="title"><h1>${CONTENT.model}</h1><h2></h2></div>
-      <div class="monogram" aria-hidden="true">${monogram()}</div>
+      <header class="title">
+        <div class="make">${CONTENT.make}</div>
+        <h1>${CONTENT.modelName}</h1>
+        <h2><i class="dot"></i><span></span></h2>
+      </header>
+      <div class="toolbar" role="toolbar" aria-label="View options">
+        <button class="tb bl-night" type="button" aria-label="Night mode" data-tip="Night mode"></button>
+        <button class="tb bl-eye" type="button" aria-label="Hide interface" data-tip="Clean view"></button>
+        <button class="tb bl-reset" type="button" aria-label="Reset" data-tip="Reset">${ICONS.reset}</button>
+        <span class="sep"></span>
+        <button class="tb tb-mute" type="button" aria-label="Sound" data-tip="Sound"></button>
+        <button class="tb tb-fs" type="button" aria-label="Fullscreen" data-tip="Fullscreen">${ICONS.fullscreen}</button>
+        <button class="tb vr" type="button" aria-label="Enter VR" data-tip="VR">${ICONS.vr}</button>
+      </div>
+      <div class="sound-menu" role="dialog" aria-label="Sound">
+        <label><input type="checkbox" data-k="music"><span class="box"></span>Music off</label>
+        <label><input type="checkbox" data-k="sound"><span class="box"></span>Sound off</label>
+        <div class="vol">
+          <div class="vol-head"><span>Volume</span><span class="vol-val"></span></div>
+          <input type="range" min="0" max="100" step="1" aria-label="Master volume">
+        </div>
+      </div>
       <nav class="nav" aria-label="Views">${nav}</nav>
       <div class="custom" role="toolbar" aria-label="Customize">${custom}</div>
-      <div class="bl">
-        <button class="bl-night" type="button" aria-label="Night mode"></button>
-        <button class="bl-eye" type="button" aria-label="Hide interface"></button>
-        <button class="bl-reset" type="button" aria-label="Reset">${ICONS.reset}</button>
+      <a class="credit" href="${CONTENT.brandUrl}" target="_blank" rel="noopener">Created by <b>${CONTENT.brandLine}</b></a>
+      <div class="panel glass" role="dialog" aria-label="Configurator">
+        <div class="heading"><div class="h1"></div><div class="h2"></div><div class="count"></div></div>
+        <div class="swatches"></div>
+        <button class="close" type="button" aria-label="Close">${ICONS.close}</button>
       </div>
-      <button class="vr" type="button" aria-label="Enter VR">${ICONS.vr}</button>
-      <a class="credit" href="${CONTENT.brandUrl}" target="_blank" rel="noopener"><small>Created by:</small><span>${CONTENT.brandLine}</span></a>
-      <div class="panel" role="dialog" aria-label="Configurator">
-        <div class="card"><div class="swatches"></div><button class="close" type="button" aria-label="Close">${ICONS.close}</button></div>
-        <div class="heading"><div class="h1"></div><div class="h2"></div></div>
-      </div>
-      <section class="specs" aria-label="Specifications">
-        <div class="pages">
-          <div class="page p1"><h3>SPECIFICATIONS</h3><div class="spec-grid">${specCols}</div></div>
-          <div class="page p2"><h3>DESCRIPTION</h3><div class="desc">${desc}</div></div>
+      <section class="specs glass" aria-label="Specifications">
+        <div class="tabs" role="tablist">
+          <button class="tab" type="button" role="tab" data-page="0">Specifications</button>
+          <button class="tab" type="button" role="tab" data-page="1">Description</button>
         </div>
-        <div class="arrows">
-          <button class="prev" type="button" aria-label="Previous page">${ICONS.arrowLeft}</button>
-          <button class="next" type="button" aria-label="Next page">${ICONS.arrowRight}</button>
+        <div class="pages">
+          <div class="page p1"><div class="spec-grid">${specTiles}</div></div>
+          <div class="page p2"><div class="desc">${desc}</div></div>
         </div>
       </section>
-      <div class="m-info"><h3>${CONTENT.mobileInfo.heading.join('<br>')}</h3><p>${CONTENT.mobileInfo.body}</p></div>
-      <div class="m-bar">
+      <section class="engine-card glass" aria-label="Engine">
+        <div class="ec-head">
+          <div><div class="h1">Engine</div><div class="h2">${esc(ENGINE.title)}</div></div>
+          <button class="close" type="button" aria-label="Close engine info">${ICONS.close}</button>
+        </div>
+        <div class="ec-body">
+          <p>${esc(ENGINE.intro)}</p>
+          <div class="spec-grid">${ENGINE.rows
+            .map((r) => `<div class="spec"><div class="k">${esc(r.label)}</div><div class="v">${esc(r.value)}</div></div>`)
+            .join('')}</div>
+        </div>
+      </section>
+      <div class="m-info glass"><h3>${CONTENT.mobileInfo.heading.join(' ')}</h3><p>${CONTENT.mobileInfo.body}</p></div>
+      <div class="m-bar glass">
         <button class="m-reset" type="button" aria-label="Reset">${ICONS.reset}</button>
         <button class="m-eye" type="button" aria-label="Hide hotspots"></button>
         <button class="m-round m-views" type="button" aria-label="Views">${ICONS.search}</button>
         <button class="m-round m-custom" type="button" aria-label="Customize">${ICONS.sliders}</button>
+        <button class="m-sound" type="button" aria-label="Sound"></button>
         <button class="m-night" type="button" aria-label="Night mode"></button>
       </div>`;
 
@@ -156,8 +200,24 @@ export class UI {
     on('.bl-reset, .m-reset', () => this.a.reset());
     on('.vr', () => this.a.vr());
     on('.panel .close', () => this.a.closePanel());
-    on('.specs .prev', () => this.a.specsPage(-1));
-    on('.specs .next', () => this.a.specsPage(1));
+    on('.engine-card .close', () => this.a.hideEngineInfo());
+    on('.tb-mute, .m-sound', () => this.a.toggleSoundMenu());
+    ui.querySelectorAll<HTMLInputElement>('.sound-menu input').forEach((cb) =>
+      cb.addEventListener('change', () => this.a.setSoundOff(cb.dataset.k as 'music' | 'sound', cb.checked)),
+    );
+    $<HTMLInputElement>('.sound-menu .vol input', ui).addEventListener('input', (e) =>
+      this.a.setVolume(Number((e.target as HTMLInputElement).value) / 100),
+    );
+    // click anywhere else / Escape closes the sound menu
+    window.addEventListener('pointerdown', (e) => {
+      const t = e.target as Element;
+      if (!t.closest('.sound-menu, .tb-mute, .m-sound')) this.a.closeSoundMenu();
+    });
+    window.addEventListener('keydown', (e) => e.key === 'Escape' && this.a.closeSoundMenu());
+    on('.tb-fs', () => this.a.fullscreen());
+    ui.querySelectorAll<HTMLButtonElement>('.specs .tab').forEach((t) =>
+      t.addEventListener('click', () => this.a.specsPage(Number(t.dataset.page) - this.specsPage)),
+    );
     on('.m-views', () => this.a.toggleMobileMenu('views'));
     on('.m-custom', () => this.a.toggleMobileMenu('customize'));
   }
@@ -194,11 +254,12 @@ export class UI {
   // ------------------------------------------------------------------ loader/gate
   setProgress(p: number): void {
     $<HTMLElement>('#loader .progress b').style.transform = `scaleX(${p})`;
+    $('#loader .ld-pct').textContent = `${Math.round(p * 100)}%`;
   }
 
   showGate(): void {
     $('#loader').classList.add('done');
-    setTimeout(() => $('#gate').classList.add('ready'), 100);
+    setTimeout(() => $('#gate').classList.add('ready'), 550); // after the loader fade
   }
 
   hideGate(): void {
@@ -274,6 +335,7 @@ export class UI {
     b.toggle('clean', s.clean);
     b.toggle('panel-open', s.panel !== null);
     b.toggle('specs-open', s.section === 'specs');
+    b.toggle('engine-open', s.engineInfo && s.section !== 'specs');
     b.toggle('menu-views', s.mobileMenu === 'views');
     b.toggle('menu-customize', s.mobileMenu === 'customize');
 
@@ -288,11 +350,29 @@ export class UI {
       const pressed = isToggle(id) ? s[id] : s.panel === id;
       el.classList.toggle('active', s.panel === id);
       el.setAttribute('aria-pressed', String(pressed));
-      if (id === 'lights') el.innerHTML = s.lights ? ICONS.lightsOff : ICONS.lights;
-      else if (isToggle(id)) el.classList.toggle('toggled', pressed);
+      if (id === 'lights') $('.ic', el).innerHTML = s.lights ? ICONS.lightsOff : ICONS.lights;
+      if (isToggle(id)) el.classList.toggle('toggled', pressed);
     });
 
-    $('#ui .title h2').textContent = `${CONTENT.year}. ${PAINTS[s.paint].subtitle}`;
+    const paint = PAINTS[s.paint];
+    $('#ui .title h2 span').textContent = `${CONTENT.year} · ${paint.name.join(' ')}`;
+    $('#ui .title h2 .dot').style.background = paint.dot ?? 'transparent';
+    if (!prev || prev.muted !== s.muted) {
+      const icon = s.muted ? ICONS.mute : ICONS.volume;
+      $('#ui .tb-mute').innerHTML = icon;
+      $('#ui .m-sound').innerHTML = icon;
+    }
+    b.toggle('sound-menu-open', s.soundMenu);
+    $<HTMLInputElement>('.sound-menu input[data-k=music]').checked = s.musicOff;
+    $<HTMLInputElement>('.sound-menu input[data-k=sound]').checked = s.muted;
+    const vol = $<HTMLInputElement>('.sound-menu .vol input');
+    const pct = Math.round(s.volume * 100);
+    if (Number(vol.value) !== pct) vol.value = String(pct);
+    vol.style.setProperty('--fill', `${pct}%`);
+    $('.sound-menu .vol-val').textContent = `${pct}%`;
+    $('.sound-menu .vol').classList.toggle('dim', s.muted);
+    $('#ui .tb-mute').classList.toggle('toggled', s.soundMenu);
+    $('#ui .m-sound').classList.toggle('toggled', s.soundMenu);
     const nightIcon = s.mode === 'night' ? ICONS.sun : ICONS.moon;
     const eyeIcon = s.clean ? ICONS.eyeOff : ICONS.eye;
     if (!prev || prev.mode !== s.mode) {
@@ -311,11 +391,20 @@ export class UI {
         el.classList.toggle('selected', i === sel);
         el.setAttribute('aria-pressed', String(i === sel));
       });
+      // heading shows the selected option's name
+      const opts = PANELS[s.panel].options;
+      $('#ui .panel .heading .h2').textContent = opts[sel].name.join(' ');
+      $('#ui .panel .heading .count').textContent = `${String(sel + 1).padStart(2, '0')} / ${String(opts.length).padStart(2, '0')}`;
     }
 
+    this.specsPage = s.specsPage;
     $('.specs .pages').dataset.page = String(s.specsPage);
-    $<HTMLButtonElement>('.specs .prev').disabled = s.specsPage === 0;
-    $<HTMLButtonElement>('.specs .next').disabled = s.specsPage === 1;
+    document.querySelectorAll<HTMLElement>('.specs .tab').forEach((t) => {
+      const on = Number(t.dataset.page) === s.specsPage;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    $('#ui .tb-fs').classList.toggle('toggled', s.fullscreen);
     $('#ctxmenu [data-cmd=mute]').textContent = s.muted ? 'Unmute' : 'Mute';
     $('#ctxmenu [data-cmd=fullscreen]').textContent = s.fullscreen ? 'Exit fullscreen' : 'Enter fullscreen';
   }
@@ -325,8 +414,7 @@ export class UI {
     const cfg = PANELS[p];
     const panel = $('#ui .panel');
     panel.dataset.panel = p;
-    $('.heading .h1', panel).textContent = cfg.heading[0];
-    $('.heading .h2', panel).textContent = cfg.heading[1];
+    $('.heading .h1', panel).textContent = cap(cfg.heading.join(' '));
     const sw = $('.swatches', panel);
     sw.innerHTML = cfg.options
       .map(
@@ -342,9 +430,4 @@ export class UI {
   setVRAvailable(v: boolean): void {
     $('#ui .vr').classList.toggle('unavailable', !v);
   }
-}
-
-function monogram(): string {
-  // PLACEHOLDER mark — replace with your own logo
-  return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-width="2"/><text x="24" y="30" text-anchor="middle" font-family="League Spartan, sans-serif" font-weight="700" font-size="17" fill="#fff">YS</text></svg>`;
 }

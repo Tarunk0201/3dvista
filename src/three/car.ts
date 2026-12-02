@@ -17,6 +17,15 @@ const RX = {
   headL: /^headlightL_a_\d+_emitter_ch1/,
   headR: /^headlightR_a_\d+_emitter_ch1/,
   tail: /^taillight(L|R|CHMSL)_a_\d+_emitter_ch1/,
+  // red lens glass in front of the tail-lamp reflectors (lit too, or the lamps look off)
+  tailGlass: /^taillight(L|R|CHMSL)Bulbs_a_/,
+  // lens meshes used to position the glow sprites
+  headLensL: /^headlightLBulbs_a_/,
+  headLensR: /^headlightRBulbs_a_/,
+  tailLensL: /^taillightLBulbs_a_1/, // the red (inner) bulb of each cluster
+  tailLensR: /^taillightRBulbs_a_1/,
+  // big dotted lens cover over each tail cluster — it hides the bulbs, so it must glow too
+  tailCover: /^glass(L|R)TL/,
   wheels: /^(rim_|tyre_)/,
   steering: /^steeringWheel_/,
   mirrorC: /mirror_center/,
@@ -25,13 +34,16 @@ const RX = {
   doors: /^doorLF_a_/,
 };
 
-type AnimGroup = 'doors' | 'roof' | 'lights' | 'trunk' | 'hood';
+type AnimGroup = 'doors' | 'roof' | 'lights' | 'trunk' | 'hood' | 'engine';
+// Clip names in this GLB don't match the parts: "hood" = front bonnet,
+// "storage" = engine cover behind the cabin, "trunk" = rear luggage lid.
 const GROUP_CLIPS: Record<AnimGroup, string[]> = {
   doors: ['doorLF', 'doorRF'],
   roof: ['roof'],
   lights: ['headlightL', 'headlightR'],
   trunk: ['trunk'],
   hood: ['hood'],
+  engine: ['storage'],
 };
 
 interface Tintable {
@@ -52,7 +64,7 @@ export class Car {
   private actions = new Map<string, THREE.AnimationAction>();
   private tint: Record<'paint' | 'interior' | 'rims', Tintable[]> = { paint: [], interior: [], rims: [] };
   private lamps: { mat: THREE.MeshStandardMaterial; color: THREE.Color; max: number }[] = [];
-  private glows: { sprite: THREE.Sprite; max: number }[] = [];
+  private glows: { sprite: THREE.Sprite; max: number; meshes: THREE.Mesh[]; dir: 1 | -1 }[] = [];
   private lampLevel = 0;
   private night = 0;
   occluder: THREE.Mesh | null = null;
@@ -193,12 +205,13 @@ export class Car {
     collect('interior', RX.interior);
     collect('rims', RX.rims);
 
-    const lamp = (rx: RegExp, hex: number, max: number) => {
+    // useMap: glow through the lens's own texture (keeps the dotted lens pattern)
+    const lamp = (rx: RegExp, hex: number, max: number, useMap = false) => {
       for (const m of this.meshes(rx)) {
         const c = (m.material as THREE.MeshStandardMaterial).clone();
         c.emissive = new THREE.Color(hex);
         c.emissiveIntensity = 0;
-        c.emissiveMap = null;
+        c.emissiveMap = useMap ? c.map : null;
         m.material = c;
         this.lamps.push({ mat: c, color: new THREE.Color(hex), max });
       }
@@ -206,6 +219,8 @@ export class Car {
     lamp(RX.headL, 0xfff4e0, 3);
     lamp(RX.headR, 0xfff4e0, 3);
     lamp(RX.tail, 0xff1a00, 2);
+    lamp(RX.tailGlass, 0xff1a00, 1.6);
+    lamp(RX.tailCover, 0xff2a10, 1.4, true);
     console.info(
       `[car] paint mats ${this.tint.paint.length}, interior ${this.tint.interior.length}, rims ${this.tint.rims.length}, lamps ${this.lamps.length}`,
     );
@@ -285,42 +300,50 @@ export class Car {
 
   update(dt: number): void {
     this.mixer?.update(dt);
+    if (this.lampLevel > 0) this.placeGlows();
   }
 
   // ---------------------------------------------------------------------- lamps
+  /**
+   * One glow sprite per lamp, placed on the front face of that lamp's lens.
+   * The lens is re-measured in its current (skinned) pose while the glow is visible,
+   * so the glow follows the pop-up headlamps as they rise.
+   */
   private setupGlows() {
     const tex = glowTexture();
-    const add = (rx: RegExp, boneName: string | null, color: number, size: number, forward: number) => {
+    const add = (rx: RegExp, color: number, size: number, dir: 1 | -1, max: number) => {
       const meshes = this.meshes(rx);
       if (!meshes.length) return;
-      // split L/R lamps that live in one mesh set by x sign
-      const b = this.box(meshes)!;
-      const parts = b.max.x - b.min.x > 0.8 ? [-1, 1] : [0];
-      for (const side of parts) {
-        const c = b.getCenter(new THREE.Vector3());
-        if (side) c.x = side < 0 ? (b.min.x + c.x) / 2 : (b.max.x + c.x) / 2;
-        c.z = forward > 0 ? b.max.z + forward : b.min.z + forward;
-        const sprite = new THREE.Sprite(
-          new THREE.SpriteMaterial({
-            map: tex,
-            color,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-            transparent: true,
-            opacity: 0,
-          }),
-        );
-        sprite.scale.setScalar(size);
-        sprite.position.copy(c);
-        this.root.add(sprite);
-        const bone = boneName ? this.bone(boneName) : null;
-        if (bone) bone.attach(sprite);
-        this.glows.push({ sprite, max: 1 });
-      }
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: tex, color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }),
+      );
+      sprite.scale.setScalar(size);
+      this.root.add(sprite);
+      this.glows.push({ sprite, max, meshes, dir });
     };
-    add(RX.headL, 'boneHeadlightL', 0xfff1d6, 0.75, 0.04);
-    add(RX.headR, 'boneHeadlightR', 0xfff1d6, 0.75, 0.04);
-    add(RX.tail, null, 0xff2200, 0.45, -0.03);
+    add(RX.headLensL, 0xfff1d6, 0.6, 1, 1);
+    add(RX.headLensR, 0xfff1d6, 0.6, 1, 1);
+    add(RX.tailLensL, 0xff2200, 0.42, -1, 0.85);
+    add(RX.tailLensR, 0xff2200, 0.42, -1, 0.85);
+    this.placeGlows();
+  }
+
+  private glowBox = new THREE.Box3();
+  private meshBox = new THREE.Box3();
+  private placeGlows() {
+    for (const g of this.glows) {
+      const b = this.glowBox.makeEmpty();
+      for (const m of g.meshes) {
+        const s = m as THREE.SkinnedMesh;
+        if (s.isSkinnedMesh) s.computeBoundingBox(); // current pose
+        else m.geometry.computeBoundingBox();
+        const bb = s.isSkinnedMesh ? s.boundingBox! : m.geometry.boundingBox!;
+        b.union(this.meshBox.copy(bb).applyMatrix4(m.matrixWorld));
+      }
+      if (b.isEmpty()) continue;
+      b.getCenter(g.sprite.position);
+      g.sprite.position.z = g.dir > 0 ? b.max.z + 0.02 : b.min.z - 0.02;
+    }
   }
 
   /** 0 = off, 1 = on. */

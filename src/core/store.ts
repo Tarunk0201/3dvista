@@ -17,9 +17,16 @@ export interface State {
   doors: boolean;
   roof: boolean;
   trunk: boolean;
+  hood: boolean;
+  engine: boolean;
+  /** engine info card visible (opens with the engine cover, can be dismissed) */
+  engineInfo: boolean;
   lights: boolean;
   clean: boolean;
-  muted: boolean;
+  muted: boolean; // all sound off
+  musicOff: boolean; // background music only
+  volume: number; // master volume 0..1
+  soundMenu: boolean; // sound control popover open
   fullscreen: boolean;
 }
 
@@ -37,9 +44,15 @@ export const initialState: State = {
   doors: false,
   roof: false,
   trunk: false,
+  hood: false,
+  engine: false,
+  engineInfo: false,
   lights: false,
   clean: false,
   muted: false,
+  musicOff: false,
+  volume: 0.8,
+  soundMenu: false,
   fullscreen: false,
 };
 

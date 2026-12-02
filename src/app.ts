@@ -91,6 +91,7 @@ export class App implements Actions {
       if (e.key === 'D' && e.shiftKey) void this.loadDev();
     });
     (window as any).app = this; // handy in the console
+    (window as any).sound = sound;
   }
 
   private devLoaded = false;
@@ -102,6 +103,7 @@ export class App implements Actions {
   }
 
   start(): void {
+    sound.setVolume(this.s.volume);
     sound.unlock();
     this.ui.hideGate();
     this.startRequested = true;
@@ -120,6 +122,8 @@ export class App implements Actions {
 
   private finishIntro(skipped: boolean) {
     // day lights, lamps off, UI reveal
+    if (skipped) sound.engineKill();
+    else sound.engineStop();
     if (skipped) {
       cancelGroup('accent');
       this.rampLights('day', 0);
@@ -178,8 +182,10 @@ export class App implements Actions {
     return store.get();
   }
 
+  /** Portrait phones use the high framing (text sits below the car); everything else is centred. */
   private overviewSpot(): Spot {
-    return this.s.skin === 'mobile' ? this.presets.overviewMobile : this.presets.overview;
+    const portrait = innerHeight > innerWidth;
+    return this.s.skin === 'mobile' && portrait ? this.presets.overviewMobile : this.presets.overview;
   }
 
   private presetFor(id: SectionId): Spot {
@@ -205,11 +211,17 @@ export class App implements Actions {
 
   private watchSkin() {
     const mq = matchMedia('(pointer: coarse) and (max-width: 900px)');
+    let portrait = innerHeight > innerWidth;
     const apply = () => {
-      const skin = mq.matches || innerWidth < 768 ? 'mobile' : 'desktop';
-      if (skin === this.s.skin) return;
-      store.set({ skin, mobileMenu: null });
-      if (this.s.introDone && this.s.section === 'overview' && this.presets) this.fly(this.overviewSpot());
+      // landscape phones are short but wide: still the mobile skin
+      const skin = mq.matches || innerWidth < 768 || (matchMedia('(pointer: coarse)').matches && innerHeight < 500) ? 'mobile' : 'desktop';
+      const nowPortrait = innerHeight > innerWidth;
+      const changed = skin !== this.s.skin || nowPortrait !== portrait;
+      portrait = nowPortrait;
+      if (!changed) return;
+      if (skin !== this.s.skin) store.set({ skin, mobileMenu: null });
+      // re-frame the car after a skin change or a phone rotation
+      if (this.s.introDone && this.s.section === 'overview' && !this.s.panel && this.presets) this.fly(this.overviewSpot());
     };
     mq.addEventListener('change', apply);
     window.addEventListener('resize', apply);
@@ -237,7 +249,7 @@ export class App implements Actions {
   selectSection(id: SectionId): void {
     if (!this.s.introDone) return;
     this.closeAutoRoof();
-    store.set({ section: id, panel: null, specsPage: 0 });
+    store.set({ section: id, panel: null, specsPage: 0, engineInfo: false });
     this.fly(this.presetFor(id));
     this.ui.setWord(SECTIONS.find((x) => x.id === id)!.word);
     sound.play('woosh');
@@ -305,9 +317,33 @@ export class App implements Actions {
     } else {
       void this.car.animate(what, on);
       sound.play(what === 'roof' ? 'roof' : 'door');
-      const preset: PresetId = what === 'doors' ? 'doorsOpen' : what === 'roof' ? 'roofOpen' : 'trunk';
-      if (moveCamera) this.fly(this.presets[preset]);
+      const PRESET: Record<Exclude<Toggleable, 'lights'>, PresetId> = {
+        doors: 'doorsOpen',
+        roof: 'roofOpen',
+        hood: 'hoodOpen',
+        engine: 'engineBay',
+        trunk: 'trunk',
+      };
+      // the engine always gets its camera + info card when it opens
+      if (what === 'engine') {
+        // the engine runs (ignition → idle loop) while its cover is open
+        if (on) sound.engineStart();
+        else sound.engineStop();
+        store.set({ engineInfo: on, ...(on && this.s.section === 'specs' ? { section: 'overview' } : {}) });
+        if (on) this.fly(this.engineSpot());
+      } else if (moveCamera) this.fly(this.presets[PRESET[what]]);
     }
+  }
+
+  /** On phones the info sheet covers the lower half: pull back and lift the car in frame. */
+  private engineSpot(): Spot {
+    const s = this.presets.engineBay;
+    if (this.s.skin !== 'mobile') return s;
+    return { ...s, target: s.target.clone().add(new THREE.Vector3(0, -0.9, 0)), dist: s.dist * 1.45 };
+  }
+
+  hideEngineInfo(): void {
+    store.set({ engineInfo: false });
   }
 
   private onHotspot(a: HotspotAction) {
@@ -319,7 +355,7 @@ export class App implements Actions {
     if (!this.s.introDone) return;
     const night = this.s.mode === 'day';
     this.closeAutoRoof();
-    store.set({ mode: night ? 'night' : 'day', panel: null, lights: night });
+    store.set({ mode: night ? 'night' : 'day', panel: null, lights: night, engineInfo: false });
     void this.rampLights(night ? 'night' : 'day', 1000);
     const car = this.car;
     const from = night ? 0 : 1;
@@ -387,9 +423,33 @@ export class App implements Actions {
   }
 
   mute(): void {
-    const muted = !this.s.muted;
-    store.set({ muted });
-    sound.setMuted(muted);
+    this.setSoundOff('sound', !this.s.muted);
+  }
+
+  /** Master volume (0..1) for everything. Moving it up also lifts "Sound off". */
+  setVolume(v: number): void {
+    store.set({ volume: v, ...(this.s.muted && v > 0 ? { muted: false } : {}) });
+    sound.setMuted(this.s.muted);
+    sound.setVolume(v);
+  }
+
+  toggleSoundMenu(): void {
+    store.set({ soundMenu: !this.s.soundMenu });
+  }
+
+  closeSoundMenu(): void {
+    if (this.s.soundMenu) store.set({ soundMenu: false });
+  }
+
+  /** "Music off" silences only the background music; "Sound off" silences everything. */
+  setSoundOff(kind: 'music' | 'sound', off: boolean): void {
+    if (kind === 'music') {
+      store.set({ musicOff: off });
+      sound.setMusicOff(off);
+    } else {
+      store.set({ muted: off });
+      sound.setMuted(off);
+    }
   }
 
   /** #view=interior&paint=1&interior=2&wheels=1&night=1 */
