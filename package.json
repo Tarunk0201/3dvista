@@ -1,0 +1,29 @@
+{
+  "name": "jalpa-viewer",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "optimize-model": "gltf-transform optimize ../lamborghini-jalpa-1988/source/Lamborghini_Jalpa_1988_FM7_Sketchfab.glb public/models/jalpa.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/three": "^0.187.0",
+    "lil-gui": "^0.21.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "type": "module"
+}

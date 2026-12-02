@@ -1,0 +1,671 @@
+﻿MATERIALS (100)
+carpaint | native UV glTF | binding_dfee4fed0c40976f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.31 rgh 0.44 alpha OPAQUE
+grilleplastic_018 | native UV glTF | binding_4af736a5630c7dd7  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+undercarriage | native UV glTF | binding_1d22a3553062f813  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+LAM_Jalpa_88 shared 7 | glass.020 | binding_23223628a1a455a0  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.021 | native UV glTF | binding_cdda46f090ee81ec  base[1.00,1.00,1.00,0.03] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.022 | native UV glTF | binding_79c8b0ecedd4c6b0  base[0.27,0.00,0.00,0.95] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 11 | grillebackground_innercooler_001 | binding_7920070a1ad59540  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+glass.004 | native UV glTF | binding_cf969c3a1f2dc87f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.005 | native UV glTF | binding_75d0ce436d4320ac  base[1.00,0.18,0.00,0.95] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.006 | native UV glTF | binding_67317557c1c2fdc3  base[1.00,1.00,1.00,0.03] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.007 | native UV glTF | binding_289912fadd8e07fd  base[1.00,0.00,0.00,0.56] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.010 | native UV glTF | binding_e4c01ca443626de0  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+LAM_Jalpa_88 shared 19 | glass.011 | binding_8f609559c08aba0c  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.012 | native UV glTF | binding_64c122d08f715ca8  base[1.00,1.00,1.00,0.90] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+steel | native UV glTF | binding_e20126fb9ec0dec3  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+plastic_rgh_001 | native UV glTF | binding_bcc103bf64d53b28  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+blkplastic_rough | native UV glTF | binding_0df5c1450c6d0c6d  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+gunmetal_rgh_001 | native UV glTF | binding_a56c88738c569c83  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+stitch_001 | native UV glTF | binding_74677c6210115fa5  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+metal_brushed | native UV glTF | binding_fcf0716b3fdf4339  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+leather_mgl | native UV glTF | binding_745ff908afeece20  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+leather_embossed_alpha.004 | native UV glTF | binding_09bffceb36442f5c  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+rubbertrim | native UV glTF | binding_92d7c6fd0a036a43  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+glass.016 | native UV glTF | binding_f6540d7aa987e0fe  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+LAM_Jalpa_88 shared 38 | metal_nonmetalmix | binding_6cee1c7f1974fb33  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+greyfabric_carbonfibre_003 | native UV glTF | binding_7619b5c5e11d6936  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+paint_embossed_alpha.006 | native UV glTF | binding_c861c0c6e683fbad  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+carpaint.002 | native UV glTF | binding_bc8b0e647888c442  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.31 rgh 0.44 alpha OPAQUE
+LAM_Jalpa_88 shared 43 | plastic.020 | binding_1f46c7902f8e7b07  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 44 | plastic.023 | binding_d439b035a73ba3cd  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+paint.001 | native UV glTF | binding_87212de7135d031f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+aluminum_rgh | native UV glTF | binding_6da8249a520a4898  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+metal_rough_001 | native UV glTF | binding_66d0f09df7a3719a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+metal_cast | native UV glTF | binding_98b2c42e14a7f4e0  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+plastic_rgh_001.001 | native UV glTF | binding_aa1e5a0418a88b96  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+leather_smooth_mgl | native UV glTF | binding_f58f59eb9bc17c51  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+steelbraidedch1 | native UV glTF | binding_eff364c448b52060  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+aluminum_alpha_gloss.006 | native UV glTF | binding_9b026beaf61b1fb2  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+LAM_Jalpa_88 shared 55 | glass.017 | binding_06be3286d9018c7a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.018 | native UV glTF | binding_164cba3fde66bbc6  base[1.00,1.00,1.00,0.03] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.019 | native UV glTF | binding_d0f5be3d2c5a2622  base[1.00,0.07,0.00,0.84] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+suede_002 | native UV glTF | binding_b1cc059408d4953a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+rubber_rgh | native UV glTF | binding_2d597aed373bd965  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+carpaint_livery | native UV glTF | binding_633f4c736bc5cb89  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha MASK
+glass.023 | native UV glTF | binding_8c7244d85127dd0f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+gaugeface_ch1 | native UV glTF | binding_59ee729e10d11280  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+glass | native UV glTF | binding_96a63c81c94edbbc  base[1.00,1.00,1.00,0.02] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+plastic_rgh_002.002 | native UV glTF | binding_f8e39270ce03299a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+glass_windshield.001 | native UV glTF | binding_cc189d658f224d7d  base[0.00,0.00,0.00,0.28] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass_windshield | native UV glTF | binding_37c97111861d8be9  base[0.00,0.00,0.00,0.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass_window.001 | native UV glTF | binding_f57e1e52c283381d  base[0.00,0.06,0.06,0.57] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.049 | native UV glTF | binding_76d4a160df7be525  base[0.00,0.00,0.00,0.25] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.031 | native UV glTF | binding_55f0470343550861  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.032 | native UV glTF | binding_c391074bb7e90af8  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha BLEND
+glass.036 | native UV glTF | binding_dc2c9c1faff5dc0b  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.037 | native UV glTF | binding_aaef239781c870e7  base[1.00,0.00,0.00,0.59] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.038 | native UV glTF | binding_f9185e04a2b66095  base[0.23,0.00,0.00,0.90] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.039 | native UV glTF | binding_12f98550ec91e31e  base[0.85,0.00,0.00,0.88] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+metal_rgh_dirty.001 | native UV glTF | binding_67454795edb47096  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+titanium_tarnished | native UV glTF | binding_d66e1904b901edab  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+glass.001 | native UV glTF | binding_877954cb36749aba  base[1.00,1.00,1.00,0.03] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+plastic_textured_004 | native UV glTF | binding_5bf2ce2a931321c7  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+fabric_ch1_custom | native UV glTF | binding_202ce59bdaca245b  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+paint | native UV glTF | binding_72b27fa15362572f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+leather_lgl.001 | native UV glTF | binding_294dd16797ff88f9  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+grillmetalpainted_013 | native UV glTF | binding_ba1ee8b16fe9690a  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+leather_lgl | native UV glTF | binding_091ad3e52cca6f3d  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 1.00 alpha OPAQUE
+metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+glass.046 | native UV glTF | binding_64d69b4b78eaa193  base[0.23,0.00,0.00,0.90] emis[0.00,0.00,0.00] met 0.00 rgh 0.00 alpha BLEND
+glass.048 | native UV glTF | binding_4620d60b9d3d8532  base[1.00,0.00,0.00,0.66] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+plastic_embossed_alpha.007 | native UV glTF | binding_fdc520e0cfb99403  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+metal_rgh_dirty | native UV glTF | binding_df48f3a1b321ed18  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+glass.014 | native UV glTF | binding_ce0b88601a845b5a  base[0.38,0.49,0.49,0.60] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+glass.015 | native UV glTF | binding_370f78aaad20d131  base[0.58,0.58,0.58,0.75] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha BLEND
+plastic_embossed | native UV glTF | binding_99743ae8182e04ff  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+plastic_embossed.003 | native UV glTF | binding_adf408834140d843  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+blkleather_smooth_mgl | native UV glTF | binding_147d89dfeef6029f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+metal_rgh_dirty.002 | native UV glTF | binding_7aded669fb7bee3e  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+paint_matteblack | native UV glTF | binding_b1eba559f686ecd3  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 0.00 rgh 0.35 alpha OPAQUE
+aluminum_machined_satin | native UV glTF | binding_70203cd2490c8659  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+rotor_edge_001 | native UV glTF | binding_479d44c0d288376f  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+rotor_solid_001 | native UV glTF | binding_c78dfa8e53125898  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+metal_rgh_dirty.003 | native UV glTF | binding_c6d00e7fb926a6a8  base[1.00,1.00,1.00,1.00] emis[0.00,0.00,0.00] met 1.00 rgh 1.00 alpha OPAQUE
+
+ANIMATIONS
+All_Panels_Open4_Hold2_Close4_Hold2  channels 303  12.00s
+doorLF_close  channels 303  1.00s
+doorLF_open  channels 303  1.00s
+doorRF_close  channels 303  1.00s
+doorRF_open  channels 303  1.00s
+fuel  channels 303  3.33s
+headlightL_close  channels 303  1.00s
+headlightL_open  channels 303  1.00s
+headlightR_close  channels 303  1.00s
+headlightR_open  channels 303  1.00s
+hood_close  channels 303  1.00s
+hood_open  channels 303  1.00s
+roof_close  channels 303  1.00s
+roof_open  channels 303  1.00s
+speedometer  channels 303  9.33s
+storage_close  channels 303  1.00s
+storage_open  channels 303  1.00s
+tachometer  channels 303  30.00s
+trunk_close  channels 303  1.00s
+trunk_open  channels 303  1.00s
+wiperFront  channels 303  2.00s
+
+BONES (named, not "_"-indexed)
+GrannyRootBone
+root_boneExhaust
+boneExhaustR_002
+boneExhaustL_002
+boneExhaustL_001
+boneExhaustR_001
+root_boneHandBrake
+boneHandBrake_001
+root_bonePedals
+boneBrake
+boneClutch
+boneGas
+root_boneShifter
+boneShifter_002
+boneShifter_001
+root_boneDoorRF
+boneDoorRF
+root_boneMirrorR
+boneMirrorR_001
+boneMirrorR_002
+root_boneDoorLF
+boneDoorLF
+root_boneMirrorL
+boneMirrorL_001
+boneMirrorL_002
+root_boneTrunk
+boneStorage
+root_boneWing
+boneWingLF_001
+boneWing_002
+boneWingRF_001
+bone_StrutUpper
+bone_strutLower
+root_boneSteeringWheel
+boneSteeringWheel_002
+boneSteeringWheel
+boneSteeringWheelSpindle
+root_boneMirrorC
+boneMirrorC_001
+root_boneGauges
+boneVoltage
+boneOilTemp
+boneFuel
+boneTemp
+boneOilPress
+boneTach
+boneSpeed
+root_boneWipers
+boneWiperR
+boneWiperR_blade
+boneWiperL
+boneWiperL_blade
+root_boneStorage
+boneTrunk
+boneTrunkStrutUpper
+boneTrunkStrutLower
+root_boneHood
+boneHood
+boneStrut
+root_boneRoof
+boneRoof
+root_boneHeadlightR
+boneHeadlightR
+root_boneHeadlightL
+boneHeadlightL
+
+MESH NODES (name -> material)
+body_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+body_a_1_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+body_a_2_[grilleplastic_018] -> grilleplastic_018 | native UV glTF | binding_4af736a5630c7dd7
+body_a_3_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+body_a_4_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+body_a_5_[gunmetal_rgh_001] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+body_a_6_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+body_a_7_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+body_a_8_[undercarriage] -> undercarriage | native UV glTF | binding_1d22a3553062f813
+bodyEmblem_a_0_[lam_badge_006] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+bodyEmblem_a_1_[jalpa_001] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+bodyEmblem_a_2_[lam_badge_003] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+bodySideMarkers_a_0_[glass] -> LAM_Jalpa_88 shared 7 | glass.020 | binding_23223628a1a455a0
+bodySideMarkers_a_1_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+bodySideMarkers_a_2_[glass] -> glass.022 | native UV glTF | binding_79c8b0ecedd4c6b0
+bodySideMarkers_a_3_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+bodySideMarkers_a_4_[frame] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperF_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+bumperF_a_1_[plastic_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperF_a_2_[grillebackground_innercooler_001] -> LAM_Jalpa_88 shared 11 | grillebackground_innercooler_001 | binding_7920070a1ad59540
+bumperF_a_3_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+bumperF_a_4_[undercarriage] -> undercarriage | native UV glTF | binding_1d22a3553062f813
+bumperFSideMarkers_a_0_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+bumperFSideMarkers_a_10_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperFSideMarkers_a_11_[screw_002] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+bumperFSideMarkers_a_1_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+bumperFSideMarkers_a_2_[glass] -> glass.004 | native UV glTF | binding_cf969c3a1f2dc87f
+bumperFSideMarkers_a_3_[glass] -> glass.005 | native UV glTF | binding_75d0ce436d4320ac
+bumperFSideMarkers_a_4_[glass] -> glass.006 | native UV glTF | binding_67317557c1c2fdc3
+bumperFSideMarkers_a_5_[glass] -> glass.007 | native UV glTF | binding_289912fadd8e07fd
+bumperFSideMarkers_a_6_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+bumperFSideMarkers_a_7_[glass] -> glass.007 | native UV glTF | binding_289912fadd8e07fd
+bumperFSideMarkers_a_8_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperFSideMarkers_a_9_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperR_a_0_[plastic_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperR_a_1_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperR_a_2_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+bumperRSideMarkers_a_0_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+bumperRSideMarkers_a_1_[glass] -> glass.010 | native UV glTF | binding_e4c01ca443626de0
+bumperRSideMarkers_a_2_[glass] -> LAM_Jalpa_88 shared 19 | glass.011 | binding_8f609559c08aba0c
+bumperRSideMarkers_a_3_[glass] -> glass.012 | native UV glTF | binding_64c122d08f715ca8
+bumperRSideMarkers_a_4_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+bumperRSideMarkers_a_5_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+bumperRSideMarkers_a_6_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+CenterConsoleStructure_a_0_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+CenterConsoleStructure_a_10_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+CenterConsoleStructure_a_11_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+CenterConsoleStructure_a_12_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+CenterConsoleStructure_a_13_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+CenterConsoleStructure_a_14_[plastic_rgh_001] -> plastic_rgh_001 | native UV glTF | binding_bcc103bf64d53b28
+CenterConsoleStructure_a_15_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+CenterConsoleStructure_a_16_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+CenterConsoleStructure_a_17_[blkplastic_rough] -> blkplastic_rough | native UV glTF | binding_0df5c1450c6d0c6d
+CenterConsoleStructure_a_18_[gunmetal_rgh_001] -> gunmetal_rgh_001 | native UV glTF | binding_a56c88738c569c83
+CenterConsoleStructure_a_19_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_1_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+CenterConsoleStructure_a_20_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_21_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_22_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_23_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_24_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+CenterConsoleStructure_a_25_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+CenterConsoleStructure_a_26_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+CenterConsoleStructure_a_2_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+CenterConsoleStructure_a_3_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+CenterConsoleStructure_a_4_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+CenterConsoleStructure_a_5_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+CenterConsoleStructure_a_6_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+CenterConsoleStructure_a_7_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+CenterConsoleStructure_a_8_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+CenterConsoleStructure_a_9_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+dashPad_a_0_[metal_anisotropic_circular] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+dashPad_a_10_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+dashPad_a_11_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+dashPad_a_12_[metal_brushed] -> metal_brushed | native UV glTF | binding_fcf0716b3fdf4339
+dashPad_a_13_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+dashPad_a_14_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+dashPad_a_15_[leather_mgl] -> leather_mgl | native UV glTF | binding_745ff908afeece20
+dashPad_a_16_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+dashPad_a_17_[nav_screen] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+dashPad_a_18_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+dashPad_a_19_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+dashPad_a_1_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+dashPad_a_20_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+dashPad_a_21_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+dashPad_a_22_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+dashPad_a_2_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+dashPad_a_3_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+dashPad_a_4_[leather_embossed_alpha] -> leather_embossed_alpha.004 | native UV glTF | binding_09bffceb36442f5c
+dashPad_a_5_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+dashPad_a_6_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+dashPad_a_7_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+dashPad_a_8_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+dashPad_a_9_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+doorCardLF_a_0_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+doorCardLF_a_10_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorCardLF_a_11_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorCardLF_a_1_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+doorCardLF_a_2_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+doorCardLF_a_3_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+doorCardLF_a_4_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+doorCardLF_a_5_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+doorCardLF_a_6_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+doorCardLF_a_7_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+doorCardLF_a_8_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+doorCardLF_a_9_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+doorHandleLF_a_0_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorHandleLF_a_1_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorHandleLF_a_2_[emitter_ch1] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+doorHandleLF_a_3_[emitter_ch1] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+doorHandleLF_a_4_[metal_ch1_custom] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorHandleLF_a_5_[metal_ch1_custom] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorJambLF_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+doorJambLF_a_10_[metal_rgh_001] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+doorJambLF_a_1_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+doorJambLF_a_2_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorJambLF_a_3_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+doorJambLF_a_4_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+doorJambLF_a_5_[glass] -> glass.016 | native UV glTF | binding_f6540d7aa987e0fe
+doorJambLF_a_6_[glass] -> glass.016 | native UV glTF | binding_f6540d7aa987e0fe
+doorJambLF_a_7_[metal_rgh_001] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+doorJambLF_a_8_[metal_rgh_001] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+doorJambLF_a_9_[metal_rgh_001] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+doorJambLF_a__SLOD_0_[metal_nonmetalmix] -> LAM_Jalpa_88 shared 38 | metal_nonmetalmix | binding_6cee1c7f1974fb33
+doorJambLF_a__SLOD_1_[painted_metal_ch1] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+doorJambLF_a__SLOD_2_[painted_metal_ch1] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+doorJambLF_a__SLOD_3_[metal_ch1_custom] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorJambLF_a__SLOD_4_[metal_ch1_custom] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorLF_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+doorLF_a_1_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+doorLF_a_2_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorLF_a_3_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorLF_a_4_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorLF_a_5_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorSill_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+doorSill_a_10_[keyhole_005] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorSill_a_11_[screw_025] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorSill_a_12_[metal_rgh_003] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+doorSill_a_13_[gunmetal_rgh_001] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+doorSill_a_14_[frame] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorSill_a_1_[screw_010] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorSill_a_2_[chrome_alpha_diffusecolor] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+doorSill_a_3_[chrome_alpha_diffusecolor] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+doorSill_a_4_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+doorSill_a_5_[paintedmetal_black] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorSill_a_6_[painted_metal_rgh] -> painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2
+doorSill_a_7_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorSill_a_8_[metal_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+doorSill_a_9_[metal_ch1_custom] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_0_[greyfabric_carbonfibre_003] -> greyfabric_carbonfibre_003 | native UV glTF | binding_7619b5c5e11d6936
+engine_a_10_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_11_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_12_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_13_[paint_embossed_alpha] -> paint_embossed_alpha.006 | native UV glTF | binding_c861c0c6e683fbad
+engine_a_14_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_15_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_16_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_17_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_18_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_19_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_1_[carpaint] -> carpaint.002 | native UV glTF | binding_bc8b0e647888c442
+engine_a_20_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_21_[plastic] -> LAM_Jalpa_88 shared 43 | plastic.020 | binding_1f46c7902f8e7b07
+engine_a_22_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_23_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_24_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_25_[plastic] -> LAM_Jalpa_88 shared 44 | plastic.023 | binding_d439b035a73ba3cd
+engine_a_26_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+engine_a_27_[paint] -> paint.001 | native UV glTF | binding_87212de7135d031f
+engine_a_28_[rubbertrim] -> LAM_Jalpa_88 shared 44 | plastic.023 | binding_d439b035a73ba3cd
+engine_a_29_[aluminum_rgh] -> aluminum_rgh | native UV glTF | binding_6da8249a520a4898
+engine_a_2_[metal_embossed_alpha] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+engine_a_30_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+engine_a_31_[metal_rough_001] -> metal_rough_001 | native UV glTF | binding_66d0f09df7a3719a
+engine_a_32_[paint] -> LAM_Jalpa_88 shared 44 | plastic.023 | binding_d439b035a73ba3cd
+engine_a_33_[metal_cast] -> metal_cast | native UV glTF | binding_98b2c42e14a7f4e0
+engine_a_34_[plastic_rgh_001] -> plastic_rgh_001.001 | native UV glTF | binding_aa1e5a0418a88b96
+engine_a_35_[leather_smooth_mgl] -> leather_smooth_mgl | native UV glTF | binding_f58f59eb9bc17c51
+engine_a_36_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+engine_a_37_[steelbraidedch1] -> steelbraidedch1 | native UV glTF | binding_eff364c448b52060
+engine_a_38_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 11 | grillebackground_innercooler_001 | binding_7920070a1ad59540
+engine_a_39_[aluminum_alpha_gloss] -> aluminum_alpha_gloss.006 | native UV glTF | binding_9b026beaf61b1fb2
+engine_a_3_[plastic_embossed] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+engine_a_40_[aluminum_alpha_gloss] -> aluminum_alpha_gloss.006 | native UV glTF | binding_9b026beaf61b1fb2
+engine_a_41_[metal_rgh] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+engine_a_42_[aluminum_satin] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+engine_a_43_[metal_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+engine_a_44_[metal_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+engine_a_45_[brass_matte] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+engine_a_46_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+engine_a_4_[plastic_embossed_diffusemap] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_5_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_6_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_7_[metal_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+engine_a_8_[metal_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+engine_a_9_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+exhaust_a_0_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+exhaust_a_1_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+fenders_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+fenders_a_1_[plastic_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+fenders_a_2_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+fenders_a_3_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+fenders_a_4_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+fenders_a_5_[undercarriage] -> undercarriage | native UV glTF | binding_1d22a3553062f813
+fendersBadge_a_0_[lam_badge_004] -> LAM_Jalpa_88 shared 38 | metal_nonmetalmix | binding_6cee1c7f1974fb33
+fendersBadge_a_1_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+fendersSideMarkers_a_0_[glass] -> LAM_Jalpa_88 shared 55 | glass.017 | binding_06be3286d9018c7a
+fendersSideMarkers_a_1_[glass] -> glass.018 | native UV glTF | binding_164cba3fde66bbc6
+fendersSideMarkers_a_2_[glass] -> glass.019 | native UV glTF | binding_d0f5be3d2c5a2622
+fendersSideMarkers_a_3_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+fendersSideMarkers_a_4_[frame] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+floor_a_0_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+floor_a_10_[suede_002] -> suede_002 | native UV glTF | binding_b1cc059408d4953a
+floor_a_11_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+floor_a_12_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+floor_a_13_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+floor_a_14_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+floor_a_1_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+floor_a_2_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+floor_a_3_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+floor_a_4_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+floor_a_5_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+floor_a_6_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+floor_a_7_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+floor_a_8_[rubber_rgh] -> rubber_rgh | native UV glTF | binding_2d597aed373bd965
+floor_a_9_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+foglightL_a_0_[carpaint_livery] -> carpaint_livery | native UV glTF | binding_633f4c736bc5cb89
+foglightL_a_1_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+foglightL_a_2_[glass] -> glass.023 | native UV glTF | binding_8c7244d85127dd0f
+foglightL_a_3_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+foglightL_a_4_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+foglightL_a_5_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+foglightR_a_0_[carpaint_livery] -> carpaint_livery | native UV glTF | binding_633f4c736bc5cb89
+foglightR_a_1_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+foglightR_a_2_[glass] -> glass.023 | native UV glTF | binding_8c7244d85127dd0f
+foglightR_a_3_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+foglightR_a_4_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+foglightR_a_5_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+gaugeCluster_a_0_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+gaugeCluster_a_1_[gaugeface_ch1] -> gaugeface_ch1 | native UV glTF | binding_59ee729e10d11280
+gaugeCluster_a_2_[gaugeface_ch1] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+gaugeCluster_a_3_[glass] -> glass | native UV glTF | binding_96a63c81c94edbbc
+gaugePod_a_0_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_10_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+gaugePod_a_11_[plastic_rgh_002] -> plastic_rgh_002.002 | native UV glTF | binding_f8e39270ce03299a
+gaugePod_a_12_[plastic_rgh_002] -> plastic_rgh_002.002 | native UV glTF | binding_f8e39270ce03299a
+gaugePod_a_13_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_14_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+gaugePod_a_15_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+gaugePod_a_16_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_17_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_1_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_2_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_3_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_4_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_5_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_6_[gaugeneedle] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_7_[digitalscreen] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+gaugePod_a_8_[leather_embossed_alpha] -> leather_embossed_alpha.004 | native UV glTF | binding_09bffceb36442f5c
+gaugePod_a_9_[plastic_sgl] -> LAM_Jalpa_88 shared 44 | plastic.023 | binding_d439b035a73ba3cd
+glassCHMSL_a_0_[glass] -> LAM_Jalpa_88 shared 7 | glass.020 | binding_23223628a1a455a0
+glassF_a_0_[glass_windshield] -> glass_windshield.001 | native UV glTF | binding_cc189d658f224d7d
+glassFInt_a_0_[glass_windshield] -> glass_windshield | native UV glTF | binding_37c97111861d8be9
+glassLF_a_0_[glass_window] -> glass_window.001 | native UV glTF | binding_f57e1e52c283381d
+glassLFInt_a_0_[glass_window] -> glass_windshield | native UV glTF | binding_37c97111861d8be9
+glassLHL_a_0_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassLR_a_0_[glass_window] -> glass_window.001 | native UV glTF | binding_f57e1e52c283381d
+glassLR_a_1_[glass] -> glass.049 | native UV glTF | binding_76d4a160df7be525
+glassLTL_a_0_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassLTL_a_1_[glass] -> glass.031 | native UV glTF | binding_55f0470343550861
+glassLTL_a_2_[glass] -> glass.032 | native UV glTF | binding_c391074bb7e90af8
+glassLTL_a_3_[glass] -> LAM_Jalpa_88 shared 19 | glass.011 | binding_8f609559c08aba0c
+glassLTL_a_4_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassLTL_a_5_[glass] -> LAM_Jalpa_88 shared 55 | glass.017 | binding_06be3286d9018c7a
+glassLTL_a_6_[glass] -> glass.036 | native UV glTF | binding_dc2c9c1faff5dc0b
+glassLTL_a_7_[glass] -> glass.037 | native UV glTF | binding_aaef239781c870e7
+glassLTL_a_8_[glass] -> glass.038 | native UV glTF | binding_f9185e04a2b66095
+glassLTL_a_9_[glass] -> glass.039 | native UV glTF | binding_12f98550ec91e31e
+glassR_a_0_[glass_window] -> glass_window.001 | native UV glTF | binding_f57e1e52c283381d
+glassRF_a_0_[glass_window] -> glass_window.001 | native UV glTF | binding_f57e1e52c283381d
+glassRFInt_a_0_[glass_window] -> glass_windshield | native UV glTF | binding_37c97111861d8be9
+glassRHL_a_0_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassRInt_a_0_[glass_window] -> glass_windshield | native UV glTF | binding_37c97111861d8be9
+glassRR_a_0_[glass_window] -> glass_window.001 | native UV glTF | binding_f57e1e52c283381d
+glassRR_a_1_[glass] -> glass.049 | native UV glTF | binding_76d4a160df7be525
+glassRTL_a_0_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassRTL_a_1_[glass] -> glass.031 | native UV glTF | binding_55f0470343550861
+glassRTL_a_2_[glass] -> glass.032 | native UV glTF | binding_c391074bb7e90af8
+glassRTL_a_3_[glass] -> LAM_Jalpa_88 shared 19 | glass.011 | binding_8f609559c08aba0c
+glassRTL_a_4_[glass] -> LAM_Jalpa_88 shared 12 | glass.002 | binding_b69dfa1ff5c1805e
+glassRTL_a_5_[glass] -> LAM_Jalpa_88 shared 55 | glass.017 | binding_06be3286d9018c7a
+glassRTL_a_6_[glass] -> glass.036 | native UV glTF | binding_dc2c9c1faff5dc0b
+glassRTL_a_7_[glass] -> glass.037 | native UV glTF | binding_aaef239781c870e7
+glassRTL_a_8_[glass] -> glass.038 | native UV glTF | binding_f9185e04a2b66095
+glassRTL_a_9_[glass] -> glass.039 | native UV glTF | binding_12f98550ec91e31e
+headlightL_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+headlightL_a_1_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightL_a_2_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightL_a_3_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightLBulbs_a_0_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+headlightR_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+headlightR_a_1_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightR_a_2_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightR_a_3_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+headlightRBulbs_a_0_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+hood_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+hoodLiner_a__SLOD_0_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+hoodLiner_a__SLOD_1_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+hoodLiner_a__SLOD_2_[metal_ch1_custom] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+hoodLiner_a__SLOD_3_[metal_rgh_dirty] -> metal_rgh_dirty.001 | native UV glTF | binding_67454795edb47096
+hoodLiner_a__SLOD_4_[titanium_tarnished] -> titanium_tarnished | native UV glTF | binding_d66e1904b901edab
+mirrorBaseL_a_0_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+mirrorBaseL_a_1_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+pillarTrim_a_0_[mirror_center] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+pillarTrim_a_10_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+pillarTrim_a_11_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+pillarTrim_a_12_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+pillarTrim_a_1_[glass] -> glass.001 | native UV glTF | binding_877954cb36749aba
+pillarTrim_a_2_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+pillarTrim_a_3_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+pillarTrim_a_4_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+pillarTrim_a_5_[rubber_rgh] -> rubber_rgh | native UV glTF | binding_2d597aed373bd965
+pillarTrim_a_6_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+pillarTrim_a_7_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+pillarTrim_a_8_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+pillarTrim_a_9_[blkplastic_rough] -> blkplastic_rough | native UV glTF | binding_0df5c1450c6d0c6d
+roof_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+roof_a_1_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+roof_a_2_[plastic_textured_004] -> plastic_textured_004 | native UV glTF | binding_5bf2ce2a931321c7
+roof_a_3_[paintedmetal_black] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+seatBeltL_a_0_[fabric_ch1_custom] -> fabric_ch1_custom | native UV glTF | binding_202ce59bdaca245b
+seatBeltL_a_10_[leather_coarse_mgl] -> leather_coarse_mgl | native UV glTF | binding_7dd1240a6b17b7b6
+seatBeltL_a_11_[gunmetal_rgh_001] -> gunmetal_rgh_001 | native UV glTF | binding_a56c88738c569c83
+seatBeltL_a_1_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+seatBeltL_a_2_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+seatBeltL_a_3_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+seatBeltL_a_4_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+seatBeltL_a_5_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+seatBeltL_a_6_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+seatBeltL_a_7_[paint] -> paint | native UV glTF | binding_72b27fa15362572f
+seatBeltL_a_8_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+seatBeltL_a_9_[leather_lgl] -> leather_lgl.001 | native UV glTF | binding_294dd16797ff88f9
+speakerDoorLF_a_0_[fabric_008] -> LAM_Jalpa_88 shared 35 | metal_rgh_001.001 | binding_1086787a3ac760a5
+speakerDoorLF_a_1_[fabric_008] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+speakerDoorLF_a_2_[speaker_001] -> LAM_Jalpa_88 shared 38 | metal_nonmetalmix | binding_6cee1c7f1974fb33
+speakerDoorLF_a_3_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+speakerDoorLF_a_4_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+speakerDoorLF_a_5_[grillmetalpainted_013] -> grillmetalpainted_013 | native UV glTF | binding_ba1ee8b16fe9690a
+speakerDoorLF_a_6_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+steeringColumn_a_0_[keyhole_002] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+steeringColumn_a_1_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+steeringColumn_a_2_[steel] -> steel | native UV glTF | binding_e20126fb9ec0dec3
+steeringColumn_a_3_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+steeringColumn_a_4_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+steeringColumn_a_5_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+steeringColumn_a_6_[metal_anodized] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+steeringColumn_a_7_[int_symbols_emissive] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+steeringColumn_a_8_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+steeringWheel_a_0_[leather_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+steeringWheel_a_1_[stitch_001] -> stitch_001 | native UV glTF | binding_74677c6210115fa5
+steeringWheel_a_2_[plastic_rgh_002] -> plastic_rgh_002 | native UV glTF | binding_07ccd49d187afa87
+steeringWheel_a_3_[leather_lgl] -> leather_lgl | native UV glTF | binding_091ad3e52cca6f3d
+steeringWheel_a_4_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+steeringWheel_a_5_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+storageRBay_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+storageRBay_a_1_[painted_metal_rgh] -> painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2
+storageRBay_a_2_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+storageRBay_a_3_[gunmetal_rgh_001] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+storageRBay_a_4_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+storageRLiner_a__SLOD_0_[painted_metal_rgh] -> painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2
+storageRLiner_a__SLOD_1_[painted_metal_rgh] -> painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2
+storageRLiner_a__SLOD_2_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+storageRLiner_a__SLOD_3_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+storageRLiner_a__SLOD_4_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+storageRLiner_a__SLOD_5_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+taillightCHMSL_a_0_[paintedmetal_black] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightCHMSL_a_1_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightCHMSLBulbs_a_0_[glass] -> glass.046 | native UV glTF | binding_64d69b4b78eaa193
+taillightL_a_0_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightL_a_1_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+taillightL_a_2_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightLBulbs_a_0_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+taillightLBulbs_a_1_[glass] -> glass.048 | native UV glTF | binding_4620d60b9d3d8532
+taillightR_a_0_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightR_a_1_[emitter_ch1] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+taillightR_a_2_[emitter_ch1] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+taillightRBulbs_a_0_[glass] -> glass.021 | native UV glTF | binding_cdda46f090ee81ec
+taillightRBulbs_a_1_[glass] -> glass.048 | native UV glTF | binding_4620d60b9d3d8532
+trunk_a_0_[carpaint] -> carpaint | native UV glTF | binding_dfee4fed0c40976f
+trunk_a_1_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+trunkBay_a__SLOD_0_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+trunkBay_a__SLOD_10_[plastic_embossed] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_11_[plastic_embossed_diffusemap] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+trunkBay_a__SLOD_12_[plastic_embossed_alpha] -> plastic_embossed_alpha.007 | native UV glTF | binding_fdc520e0cfb99403
+trunkBay_a__SLOD_13_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+trunkBay_a__SLOD_14_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+trunkBay_a__SLOD_15_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+trunkBay_a__SLOD_16_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+trunkBay_a__SLOD_17_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+trunkBay_a__SLOD_18_[paint_embossed_alpha] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+trunkBay_a__SLOD_19_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_1_[metal_anodized_alloptions] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+trunkBay_a__SLOD_20_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_21_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_22_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_23_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_24_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_25_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_26_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_27_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_28_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_29_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_2_[metal_anodized_alloptions] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+trunkBay_a__SLOD_30_[plastic] -> LAM_Jalpa_88 shared 43 | plastic.020 | binding_1f46c7902f8e7b07
+trunkBay_a__SLOD_31_[plastic] -> LAM_Jalpa_88 shared 29 | plastic | binding_3b3dacdc70c52a0e
+trunkBay_a__SLOD_32_[paint] -> paint | native UV glTF | binding_72b27fa15362572f
+trunkBay_a__SLOD_33_[metal_rough_001] -> metal_rough_001 | native UV glTF | binding_66d0f09df7a3719a
+trunkBay_a__SLOD_34_[metal_cast] -> metal_cast | native UV glTF | binding_98b2c42e14a7f4e0
+trunkBay_a__SLOD_35_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+trunkBay_a__SLOD_36_[steelbraidedch1] -> steelbraidedch1 | native UV glTF | binding_eff364c448b52060
+trunkBay_a__SLOD_37_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_38_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_39_[aluminum_alpha_gloss] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_3_[metal_anodized_alloptions] -> LAM_Jalpa_88 shared 13 | screw_002 | binding_fd067eff2c3c573a
+trunkBay_a__SLOD_40_[metal_rgh_dirty] -> metal_rgh_dirty | native UV glTF | binding_df48f3a1b321ed18
+trunkBay_a__SLOD_41_[metal_smooth] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+trunkBay_a__SLOD_42_[engine_fluid] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+trunkBay_a__SLOD_43_[aluminum_satin] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+trunkBay_a__SLOD_44_[brass_matte] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+trunkBay_a__SLOD_45_[glass] -> glass.014 | native UV glTF | binding_ce0b88601a845b5a
+trunkBay_a__SLOD_46_[glass] -> glass.015 | native UV glTF | binding_370f78aaad20d131
+trunkBay_a__SLOD_47_[zeroblack] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+trunkBay_a__SLOD_4_[plastic_embossed] -> plastic_embossed | native UV glTF | binding_99743ae8182e04ff
+trunkBay_a__SLOD_5_[plastic_embossed] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_6_[plastic_embossed_alpha] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+trunkBay_a__SLOD_7_[plastic_embossed] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+trunkBay_a__SLOD_8_[plastic_embossed] -> plastic_embossed.003 | native UV glTF | binding_adf408834140d843
+trunkBay_a__SLOD_9_[plastic_embossed] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+trunkLiner_a__SLOD_0_[blkleather_smooth_mgl] -> blkleather_smooth_mgl | native UV glTF | binding_147d89dfeef6029f
+trunkLiner_a__SLOD_1_[carpet_001] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+trunkLiner_a__SLOD_2_[blkleather_smooth_mgl] -> blkleather_smooth_mgl | native UV glTF | binding_147d89dfeef6029f
+trunkLiner_a__SLOD_3_[screw_003] -> LAM_Jalpa_88 shared 32 | plastic_embossed_alpha.001 | binding_57cb575ba1e62867
+trunkLiner_a__SLOD_4_[gunmetal_rgh_001] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+trunkLiner_a__SLOD_5_[metal_rgh_dirty] -> metal_rgh_dirty.002 | native UV glTF | binding_7aded669fb7bee3e
+trunkLiner_a__SLOD_6_[metal_rgh_dirty] -> metal_rgh_dirty.002 | native UV glTF | binding_7aded669fb7bee3e
+trunkLiner_a__SLOD_7_[metal_rgh_dirty] -> metal_rgh_dirty.002 | native UV glTF | binding_7aded669fb7bee3e
+trunkLiner_a__SLOD_8_[metal_machined] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+undercarriage_a_0_[plastic_rgh] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+undercarriage_a_1_[painted_metal_rgh] -> painted_metal_rgh.001 | native UV glTF | binding_13cbc35b003d05c2
+undercarriage_a_2_[paintedmetal_black] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+undercarriage_a_3_[metal_satin_dark] -> metal_satin_dark | native UV glTF | binding_1c153d49b508b7f4
+wingMirrorL_a_0_[mirror_left] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+wingMirrorL_a_1_[plastic_rgh] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+wingMirrorL_a_2_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+wingMirrorR_a_0_[mirror_right] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+wingMirrorR_a_1_[plastic_rgh] -> LAM_Jalpa_88 shared 3 | gunmetal_rgh_001.001 | binding_f808a56e374d211e
+wingMirrorR_a_2_[plastic_mgl] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+wipers_a_0_[plastic_rgh] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+wipers_a_1_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+wipers_a_2_[plastic_rgh] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+wipers_a_3_[rubbertrim] -> rubbertrim | native UV glTF | binding_92d7c6fd0a036a43
+wipers_a_4_[plastic_rgh] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+wipers_a_5_[plastic_rgh] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+wipers_a_6_[plastic_rgh] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+rim_RF_0_[lam_badge_015] -> LAM_Jalpa_88 shared 38 | metal_nonmetalmix | binding_6cee1c7f1974fb33
+rim_RF_1_[paint_matteblack] -> paint_matteblack | native UV glTF | binding_b1eba559f686ecd3
+rim_RF_2_[int_strdsymbols_007] -> LAM_Jalpa_88 shared 27 | int_symbols_emissive | binding_06f31d264792ae9e
+rim_RF_3_[painted_metal_rgh] -> LAM_Jalpa_88 shared 34 | emitter_ch1.004 | binding_8ba1b4595388949d
+rim_RF_4_[chrome] -> LAM_Jalpa_88 shared 2 | plastic_mgl | binding_1aa981a9f038b139
+rim_RF_6_[metal_ch1_custom] -> LAM_Jalpa_88 shared 6 | lam_badge_006 | binding_dde23e783902e3ba
+rim_RF_7_[metal_rgh_001] -> LAM_Jalpa_88 shared 10 | emitter_ch1.005 | binding_42f90e044b334f90
+rim_RF_8_[aluminum_machined_satin] -> aluminum_machined_satin | native UV glTF | binding_70203cd2490c8659
+rim_RF_9_[backfacinggeo] -> backfacinggeo | native UV glTF | binding_50b3c7121cbddd5f
+tyre_RF_0_[tiresidewall_a] -> LAM_Jalpa_88 shared 47 | metal_embossed_alpha | binding_790ab092cd36489e
+tyre_RF_1_[tiretread_a] -> LAM_Jalpa_88 shared 54 | plastic_embossed.006 | binding_6811a8c6de9491e5
+LAM_rotorLF_013_0_[rotor_edge_001] -> rotor_edge_001 | native UV glTF | binding_479d44c0d288376f
+LAM_rotorLF_013_1_[rotor_solid_001] -> rotor_solid_001 | native UV glTF | binding_c78dfa8e53125898
+controlArmLF_a_1_[metal_rgh_dirty] -> metal_rgh_dirty.003 | native UV glTF | binding_c6d00e7fb926a6a8
